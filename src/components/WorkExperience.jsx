@@ -48,12 +48,12 @@ const WorkExperience = () => {
   
 
   return (
-    <section id="education" className="section-padding ">
+    <section id="work" className="section-padding " >
       <Container>
         <h2 className="section-title">Work Experience</h2>
         
         {/* 学歴セクション */}
-        <Row className="mb-5">
+        <Row className="mb-4">
           <Col lg={8} className="mx-auto">
             <h3 className="h4 mb-4 text-color">Work History</h3>
             <div className="timeline">

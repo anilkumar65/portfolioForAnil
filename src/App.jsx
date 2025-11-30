@@ -9,6 +9,7 @@ import Footer from './components/Footer';
 import Education from './components/Education';
 import WorkExperience from './components/WorkExperience';
 import { Container, Row, Col, Card } from 'react-bootstrap';
+import SkillsSection from './components/Skills';
 
 function App() {
  
@@ -20,11 +21,12 @@ function App() {
       <hr/>
       <About></About>
       <hr/>
-      <Education></Education>
-      <hr/>
-      <WorkExperience></WorkExperience>
+     
+     
+      
       
       <Projects></Projects>
+       <hr/>
       <Contact></Contact>
       <Footer></Footer>
       

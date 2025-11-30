@@ -11,7 +11,7 @@ const Header = () => {
   
     useEffect(() => {
       const handleScroll = () => {
-        const sections = ['home', 'about', 'skills','education','projects','contact' ];
+        const sections = ['home', 'about', 'projects','contact' ];
         const current = sections.find(section => {
           const element = document.getElementById(section);
           if (element) {
@@ -49,18 +49,6 @@ const Header = () => {
                 className={activeSection === 'about' ? 'active fw-bold' : ''}
               >
                 About
-              </Nav.Link>
-              <Nav.Link 
-                href="#education" 
-                className={activeSection === 'education' ? 'active fw-bold' : ''}
-              >
-                Education
-              </Nav.Link>
-              <Nav.Link 
-                href="#skills" 
-                className={activeSection === 'skills' ? 'active fw-bold' : ''}
-              >
-                Skills
               </Nav.Link>
               <Nav.Link 
                 href="#projects" 
