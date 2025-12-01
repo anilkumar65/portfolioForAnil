@@ -1,13 +1,13 @@
 import React, { useState,useRef } from 'react';
 import { Container, Row, Col, Form, Button, Alert } from 'react-bootstrap';
-
+import { useTranslation } from "react-i18next";
 
 
 
 
 const Contact = () => {
 
-
+ const { t } = useTranslation();
 
   const form = useRef();
 
@@ -63,45 +63,45 @@ const Contact = () => {
   return (
     <section id="contact" className="section-padding">
       <Container>
-        <h2 className="section-title">Get In Touch</h2>
+        <h2 className="section-title">{t("section.contact")}</h2>
         <Row>
           <Col lg={8} className="mx-auto">
             {showAlert && (
               <Alert variant="success" className="mb-4">
-                Thank you for your message! I'll get back to you soon.
+                {t("contactAlertMsg")}
               </Alert>
             )}
             <Form onSubmit={handleSubmit}>
               <Row>
                 <Col md={6}>
                   <Form.Group className="mb-3">
-                    <Form.Label>Name</Form.Label>
+                    <Form.Label>{t("contactlabelName")}</Form.Label>
                     <Form.Control
                       type="text"
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      placeholder="Your Name"
+                      placeholder={t("placeholder1")}
                     />
                   </Form.Group>
                 </Col>
                 <Col md={6}>
                   <Form.Group className="mb-3">
-                    <Form.Label>Email</Form.Label>
+                    <Form.Label>{t("contactlabelEmail")}</Form.Label>
                     <Form.Control
                       type="email"
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      placeholder="Your Email"
+                      placeholder={t("placeholder2")}
                     />
                   </Form.Group>
                 </Col>
               </Row>
               <Form.Group className="mb-4">
-                <Form.Label>Message</Form.Label>
+                <Form.Label>{t("contactlabelMessage")}</Form.Label>
                 <Form.Control
                   as="textarea"
                   rows={5}
@@ -109,12 +109,12 @@ const Contact = () => {
                   value={formData.message}
                   onChange={handleChange}
                   required
-                  placeholder="Your Message"
+                  placeholder={t("placeholder3")}
                 />
               </Form.Group>
               <div className="text-center">
                 <Button type="submit" variant="primary" size="lg">
-                  Send Message
+                  {t("button.SendMessage")}
                 </Button>
               </div>
             </Form>

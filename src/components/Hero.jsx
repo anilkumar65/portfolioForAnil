@@ -2,8 +2,17 @@ import React from 'react';
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import Image from '/anilpro.png';
 
-const Hero = () => {
+import { t } from 'i18next';
+import { useTranslation } from 'react-i18next';
+
+
+
+
+const Hero = ( ) => {
+   const { t } = useTranslation();
   return (
+    <>
+    
     <section id="home" className="hero-section" style={{ 
       background:'linear-gradient(180deg, rgba(255,255,255,0.02), transparent)',
       minHeight: '100vh',
@@ -12,16 +21,19 @@ const Hero = () => {
       alignItems: 'center',
       color: 'white'
     }}>
+      
       <Container>
+       
         <Row className="flex-lg align-items-center">
+          
           <Col lg={6}>
-            <h1 className="display-4 fw-bold mb-4">
-              Hi, I'm <span style={{ color: '#f39c12' }}>Anil Kumar</span>
+            <h1 className="display-4 fw-bold mb-4"
+            style={{fontSize:'36px'}}>
+              {t("Greed")}<span style={{ color: '#f39c12', }}>{t("myName")}</span><span>{t("ending")}</span>
             </h1>
-            <h2 className="h3 mb-4">Connecting Cultures Through Language & Technology</h2>
+            <h2 className="h3 mb-4">{t("shortDiscription")}</h2>
             <p className="lead mb-4">
-              I create beautiful, responsive web applications using modern technologies. 
-              A multilingual creator passionate about communication, problem-solving, and meaningful experiences.
+              {t("discription")}
             </p>
             <div className="hero-buttons">
               <Button 
@@ -30,7 +42,7 @@ const Hero = () => {
                 className="me-3 mb-3"
                 href="#projects"
               >
-                My Projects
+                {t("button.MyProject")}
               </Button>
               <Button 
                 variant="outline-light" 
@@ -38,11 +50,12 @@ const Hero = () => {
                 className="mb-3"
                 href="#contact"
               >
-                Contact Me
+               {t("button.ContactMe")}
               </Button>
             </div>
           </Col>
           <Col lg={6} className="text-center">
+           
             <div 
               className="hero-image"
               // style={{
@@ -64,6 +77,7 @@ const Hero = () => {
         </Row>
       </Container>
     </section>
+    </>
   );
 };
 

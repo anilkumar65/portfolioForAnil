@@ -1,10 +1,12 @@
 
 import { Navbar, Nav, Container } from 'react-bootstrap';
 import { useEffect, useState } from 'react';
+import LanguageSwitcher from './LanguageSwitcher';
+import { useTranslation } from 'react-i18next';
 
 const Header = () => {
   
-  
+  const { t } = useTranslation();
   
   
     const [activeSection, setActiveSection] = useState('home');
@@ -30,10 +32,11 @@ const Header = () => {
     }, []);
   
     return (
+      <>
       <Navbar bg="white" expand="lg" fixed="top" className="shadow-sm">
         <Container>
           <Navbar.Brand href="#home" className="fw-bold text-primary">
-            It's ANIL
+            {t("projectTitle")}
           </Navbar.Brand>
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
           <Navbar.Collapse id="basic-navbar-nav">
@@ -42,31 +45,35 @@ const Header = () => {
                 href="#home" 
                 className={activeSection === 'home' ? 'active fw-bold' : ''}
               >
-                Home
+                {t("sectionName.home")}
               </Nav.Link>
               <Nav.Link 
                 href="#about" 
                 className={activeSection === 'about' ? 'active fw-bold' : ''}
               >
-                About
+                {t("sectionName.about")}
               </Nav.Link>
               <Nav.Link 
                 href="#projects" 
                 className={activeSection === 'projects' ? 'active fw-bold' : ''}
               >
-                Projects
+                {t("sectionName.project")}
               </Nav.Link>
               <Nav.Link 
                 href="#contact" 
                 className={activeSection === 'contact' ? 'active fw-bold' : ''}
               >
-                Contact
+                {t("sectionName.contact")}
                </Nav.Link>
-              
+               <LanguageSwitcher></LanguageSwitcher>
             </Nav>
           </Navbar.Collapse>
+          
         </Container>
+        
       </Navbar>
+     
+      </>
     );
   
 };

@@ -1,44 +1,18 @@
 import React from 'react';
 import { Container, Row, Col, Card, Button, Badge } from 'react-bootstrap';
+import { useTranslation } from "react-i18next";
 
 
 const Projects = () => {
-  const projects = [
-    {
-      id: 1,
-      title: 'E-Commerce website',
-      description: 'A full-stack e-commerce solution with wordpress',
-      image: '🛒',
-      technologies: ['wordpress','css','canvas'],
-      liveLink: 'https://rajdhanidairy.com/',
-      githubLink: ''
-    },
-    {
-      id: 2,
-      title: 'Company website',
-      description: 'A website for a company using HTML,CSS and javascript',
-      image: '<->',
-      technologies: ['HTML', 'CSS', 'JS'],
-      liveLink: '#',
-      githubLink: 'https://anilkumar65.github.io/anurajco/'
-    },
-    {
-      id: 3,
-      title: 'Weather Dashboard',
-      description: 'A responsive weather application with forecast and location services',
-      image: '🌤️',
-      technologies: ['React', 'API', 'Chart.js'],
-      liveLink: '#',
-      githubLink: '#'
-    }
-  ];
+  const { t } = useTranslation();
+  const projectsData = t('projectsData.projects', { returnObjects: true });
 
   return (
     <section id="projects" className="section-padding ">
       <Container>
-        <h2 className="section-title">My Projects</h2>
+        <h2 className="section-title">{t("projectsData.sectionTitle")}</h2>
         <Row>
-          {projects.map(project => (
+          {projectsData.map(project => (
             <Col lg={4} md={6} className="mb-4" key={project.id}>
               <Card className="h-100 shadow border-0 project-card">
                 <Card.Body className="d-flex flex-column">
